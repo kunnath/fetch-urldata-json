@@ -1,0 +1,11 @@
+node_modules/
+data/*.db
+.env
+*.log
+dist/
+coverage/
+certs/
+backup/
+.DS_Store
+*.swp
+backend/uploads/

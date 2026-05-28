@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VenueExtractor AI - Premium Venue & Auditorium Extraction Engine</title>
+  <meta name="description" content="AI-powered metadata extraction platform for marriage halls and auditoriums. Turn raw URLs into structured database records instantly.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Decorative background elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <h1>VenueExtractor <span class="gradient-text">AI</span></h1>
+      </div>
+      <p class="subtitle">Extract unstructured wedding hall and auditorium websites into structured Mongoose schema documents instantly using advanced scraping and LLMs.</p>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="main-grid">
+      <!-- Input Section Card -->
+      <section class="card input-card">
+        <div class="card-header">
+          <h2>Submit Venue URL</h2>
+          <p>Provide a marriage hall or auditorium website link to scan</p>
+        </div>
+        <form id="extraction-form" class="extraction-form">
+          <div class="input-wrapper">
+            <span class="input-icon">🔗</span>
+            <input 
+              type="url" 
+              id="venue-url" 
+              placeholder="https://example-auditorium.com" 
+              required
+              autocomplete="off"
+            >
+          </div>
+          <button type="submit" id="submit-btn" class="btn btn-primary">
+            <span class="btn-text">Initiate AI Extraction</span>
+            <div class="loader" id="btn-loader"></div>
+          </button>
+        </form>
+
+        <div class="quick-links">
+          <span class="quick-links-title">Try an example:</span>
+          <button type="button" class="example-link" id="example-alsaj">Alsaj Convention Center</button>
+        </div>
+      </section>
+
+      <!-- Output Section Card -->
+      <section class="card output-card" id="output-section">
+        <div class="tab-header">
+          <div class="tabs">
+            <button class="tab-btn active" id="tab-visual" data-tab="visual">Visual Dashboard</button>
+            <button class="tab-btn" id="tab-raw" data-tab="raw">Raw JSON Schema</button>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="copy-json-btn">Copy JSON</button>
+        </div>
+
+        <div class="card-body">
+          <!-- Welcome / Idle state -->
+          <div class="state-view" id="state-idle">
+            <div class="idle-illustration">✦</div>
+            <h3>Awaiting Extraction URL</h3>
+            <p>Enter a valid website URL to trigger Cheerio extraction with Playwright SPA fallbacks, OpenAI schema parsing, and Mongoose validation.</p>
+          </div>
+
+          <!-- Loading state -->
+          <div class="state-view hidden" id="state-loading">
+            <div class="scanning-circle">
+              <div class="scanner-line"></div>
+            </div>
+            <h3>Scanning & Extracting...</h3>
+            <p id="loading-status">Connecting to target server and reading DOM tree...</p>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Error state -->
+          <div class="state-view hidden" id="state-error">
+            <div class="error-icon">⚠️</div>
+            <h3 id="error-title">Extraction Failed</h3>
+            <p id="error-desc">Invalid request payload. Please check schema inputs.</p>
+          </div>
+
+          <!-- Visual Result View -->
+          <div class="tab-pane active hidden" id="pane-visual">
+            <div class="venue-profile">
+              <div class="profile-header">
+                <div>
+                  <span class="badge" id="venue-service-type">Marriage Hall</span>
+                  <h3 class="venue-title" id="venue-name">Alsaj Convention Center</h3>
+                  <p class="venue-location" id="venue-loc">📍 Thiruvananthapuram, Kerala</p>
+                </div>
+                <div class="verification-pill" id="venue-verification">Pending</div>
+              </div>
+
+              <div class="venue-stats">
+                <div class="stat-card">
+                  <span class="stat-label">Capacity</span>
+                  <span class="stat-value" id="venue-cap">35,000 seats</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Starting Price</span>
+                  <span class="stat-value" id="venue-price">NA</span>
+                </div>
+                <div class="stat-card">
+                  <span class="stat-label">Google Rating</span>
+                  <span class="stat-value" id="venue-rating">⭐ 4.2 / 5</span>
+                </div>
+              </div>
+
+              <div class="details-section">
+                <h4>Specialties & Amenities</h4>
+                <div class="specialties-grid" id="venue-specs">
+                  <!-- Badges inserted dynamically -->
+                </div>
+              </div>
+
+              <div class="details-section">
+                <h4>Contact Details</h4>
+                <p class="contact-text" id="venue-contact">+91 7511188233</p>
+              </div>
+
+              <div class="details-section">
+                <h4>Blocked & Booked Dates</h4>
+                <div class="dates-list" id="venue-dates">
+                  <!-- Dates list dynamically filled -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Raw JSON View -->
+          <div class="tab-pane hidden" id="pane-raw">
+            <pre><code class="json-code" id="raw-json-display">{}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Powered by Node.js, Express, MongoDB, Mongoose, Zod, Cheerio, Playwright & OpenAI API.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
